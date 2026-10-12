@@ -44,9 +44,9 @@
     <img class="avatar" id="avatar" alt="">
     <div class="handle" id="handle">@friend</div>
     <p class="sub" id="line">invites you to build better money habits together.</p>
-    <a class="open" id="open" href="#">Open in iMoney</a>
+    <a class="open" id="open" href="https://apps.apple.com/app/id6786223859">Get iMoney</a>
     <span class="fallback" id="fallback">
-      Don't have the app yet? <a href="https://apps.apple.com/app/id6786223859">Get iMoney</a>
+      Already have the app? <a id="deep" href="#">Open in iMoney</a>
     </span>
   </div>
   <script>
@@ -63,15 +63,48 @@
         img.src = "https://cpsdkarncveeemrfmkll.supabase.co/storage/v1/object/public/avatars/" + a;
         img.onload = function () { img.style.display = "block"; };
       }
+      // The big button is the App Store: nearly everyone who gets an invite
+      // does not have the app yet, and "Open in iMoney" does nothing for an
+      // app that is not installed. The deep link is the small second option,
+      // for the person who does have it.
       var deep = "co.up.imoney://add?handle=" + encodeURIComponent(u);
-      var open = document.getElementById("open");
-      open.href = deep;
+      var get = document.getElementById("open");
+      document.getElementById("deep").href = deep;
       if ((navigator.language || "").toLowerCase().indexOf("zh") === 0) {
         document.getElementById("line").textContent = "邀請你一起養成更好的記帳習慣。";
-        open.textContent = "在 iMoney 中開啟";
+        get.textContent = "下載 iMoney";
         document.getElementById("fallback").innerHTML =
-          '還沒有 App 嗎？<a href="https://apps.apple.com/app/id6786223859">下載 iMoney</a>';
+          '已經有 App 了？<a id="deep" href="' + deep + '">在 iMoney 中開啟</a>';
       }
+
+      // Hand the inviter across the App Store.
+      //
+      // Someone who taps this link BEFORE installing leaves for the App Store
+      // with nothing the app can read afterwards: "Open in iMoney" cannot work
+      // for an app that is not there yet. So tapping "Get iMoney" copies a
+      // short note — "imoney-invite:<handle>" — and the app, on its first
+      // sign-in screen, reads it back. It must happen inside the tap (iOS only
+      // lets a page write the clipboard from a user gesture), and it is bound
+      // to the big "Get iMoney" button, the one most people tap.
+      function stashInvite() {
+        if (!u) return;
+        var note = "imoney-invite:" + u;
+        // Synchronous first: some browsers drop an async clipboard write when
+        // the page navigates away straight after the tap.
+        try {
+          var t = document.createElement("textarea");
+          t.value = note;
+          t.setAttribute("readonly", "");
+          t.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+          document.body.appendChild(t);
+          t.select();
+          t.setSelectionRange(0, note.length);
+          document.execCommand("copy");
+          document.body.removeChild(t);
+        } catch (e) {}
+        try { navigator.clipboard && navigator.clipboard.writeText(note); } catch (e) {}
+      }
+      get.addEventListener("click", stashInvite);
     })();
   </script>
   <footer>© 2026 iMoney · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../support/">Support</a></footer>
