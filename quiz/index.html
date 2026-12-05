@@ -3,11 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Meet your money personality. A 30-question everyday money quiz in English and Traditional Chinese." />
-    <link rel="canonical" href="https://withimoney.com/fun-test/" />
-    <title>Money Personality Quiz — iMoney</title>
-    <script type="module" crossorigin src="/quiz/assets/index-CrNnglqU.js"></script>
-    <link rel="stylesheet" crossorigin href="/quiz/assets/index-DPr927nc.css">
+    <title>Money Personality Test — iMoney</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://withimoney.com/personality/" />
+    <meta http-equiv="refresh" content="0; url=/personality/" />
+    <script>
+      // The test moved from /quiz/ to /personality/. Old shared links carry the
+      // answer in the hash (and the language in the query) — keep both.
+      location.replace('/personality/' + location.search + location.hash);
+    </script>
   </head>
-  <body><div id="root"></div></body>
+  <body><p>The Money Personality Test has moved: <a href="/personality/">withimoney.com/personality</a>.</p></body>
 </html>
