@@ -159,38 +159,19 @@
       content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1;
       background:
         radial-gradient(46% 38% at 50% 50%, #05070bd9 0%, #05070b8f 45%, transparent 78%),
-        linear-gradient(0deg, #05070bcc 0%, transparent 26%);
+        linear-gradient(0deg, #000 0%, #000000d9 8%, #0009 22%, transparent 42%);
     }
-    .cosmos-inner, .cosmos-foot, .topbar { z-index: 2; }
-    .cosmos-foot {
-      /* Under the mark, not under the middle of the frame: dead-centre puts
-         this on the planet's lit limb, where 38% bone is unreadable. Same
-         27vw column as .cosmos-inner, so it reads as one lockup. */
-      position: absolute; left: 50%; transform: translateX(-50%);
-      bottom: calc(22px + env(safe-area-inset-bottom));
-      /* Column now: the links ride on one row, the copyright sits under
-         them. Anchored at the bottom, so the second line grows UPWARD and
-         nothing moves off the safe area. */
-      display: flex; flex-direction: column; align-items: center; gap: 7px;
-      white-space: nowrap; font-size: 12px; letter-spacing: .1px;
+    .cosmos-inner, .topbar { z-index: 2; }
+    /* Its own footer under the hero, not floating on the planet. */
+    .site-foot {
+      background: #000; padding: 44px 20px calc(36px + env(safe-area-inset-bottom));
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+      font-size: 13px;
     }
-    .cosmos-foot .links { display: flex; gap: 15px; }
-    .cosmos-foot .copy {
-      color: var(--bone); opacity: .26; font-size: 11px;
-      /* Same reason as the links: between ~700 and ~1100px the planet's
-         lit limb passes under this column. */
-      text-shadow: 0 1px 4px rgba(0,0,0,.7);
-    }
-    .cosmos-foot a { color: var(--bone); opacity: .38; text-decoration: none;
-                     transition: opacity .25s;
-                     /* Between ~700 and ~1100px the planet's limb crosses this
-                        column. Invisible on black, readable over the lit edge. */
-                     text-shadow: 0 1px 4px rgba(0,0,0,.7); }
-    .cosmos-foot a:hover { opacity: .85; }
-    /* Must come AFTER the base rule: same specificity, so source order is
-       the only thing deciding it. Up in the other 700px block, .cosmos-foot
-       kept the 27vw column and ran off the left edge of a phone. */
-    @media (max-width: 700px) { .cosmos-foot { left: 50%; } }
+    .site-foot .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 26px; }
+    .site-foot a { color: var(--bone); opacity: .6; text-decoration: none; transition: opacity .25s; }
+    .site-foot a:hover { opacity: 1; }
+    .site-foot .copy { color: var(--bone); opacity: .32; font-size: 12px; }
   </style>
 </head>
 <body>
@@ -210,16 +191,16 @@
       </button>
       <span class="cosmos-cta"><span class="cta-text"></span></span>
     </div>
-    <div class="cosmos-foot">
-      <nav class="links" aria-label="Footer">
-        <a href="/privacy/">Privacy</a>
-        <a href="/terms/">Terms</a>
-        <a href="/support/">Support</a>
-        <a href="/business/">For Business</a>
-      </nav>
-      <small class="copy">Copyright © 2026 iMoney. All rights reserved.</small>
-    </div>
   </section>
+  <footer class="site-foot">
+    <nav class="links" aria-label="Footer">
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="/support/">Support</a>
+      <a href="/business/">For Business</a>
+    </nav>
+    <small class="copy">Copyright © 2026 iMoney. All rights reserved.</small>
+  </footer>
 
   <script>
     // Three acts: "Reserve @yourname" — "on @iMoney" — and the line the
